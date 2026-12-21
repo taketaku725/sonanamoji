@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  --paper: #f3eee3;
+  --paper-deep: #e9e1d2;
+  --ink: #292820;
+  --ink-soft: #625d52;
+  --muted: #8b8273;
+  --line: #d8cebd;
+  --white-paper: #f8f5ed;
+  --shadow: 0 14px 40px rgba(53, 45, 31, .08);
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", serif;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--paper); }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.52), transparent 34%),
+    radial-gradient(ellipse at 88% 92%, rgba(210,198,176,.16), transparent 38%),
+    var(--paper);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button { font: inherit; color: inherit; touch-action: manipulation; }
+button:focus-visible { outline: 2px solid var(--muted); outline-offset: 4px; }
+.app-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 760px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: max(22px, env(safe-area-inset-top)) 26px max(20px, env(safe-area-inset-bottom));
+}
+.site-header, .site-footer { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 10px; letter-spacing: .18em; }
+.site-header { justify-content: space-between; padding: 4px 0 18px; border-bottom: 1px solid var(--line); }
+.header-mark { color: var(--ink-soft); letter-spacing: .28em; }
+.header-caption { letter-spacing: .12em; }
+.screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 42px 0 34px; animation: appear .42s ease both; }
+.screen[hidden] { display: none; }
+.screen-home { text-align: center; }
+.home-content { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.eyebrow { margin: 0 0 20px; color: var(--muted); font-family: Arial, sans-serif; font-size: 9px; font-weight: 600; letter-spacing: .28em; }
+.main-title { margin: 0; font-size: clamp(37px, 9vw, 57px); font-weight: 500; line-height: 1.62; letter-spacing: .13em; }
+.main-title span { display: inline-block; padding-left: .13em; }
+.main-copy { margin: 8px 0 0; color: var(--ink-soft); font-size: 13px; letter-spacing: .3em; }
+.decorative-rule { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 220px; margin: 36px 0 27px; }
+.decorative-rule::before, .decorative-rule::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+.decorative-rule span { width: 5px; height: 5px; margin: 0 12px; border: 1px solid var(--muted); transform: rotate(45deg); }
+.intro-copy { margin: 0 0 36px; color: var(--ink-soft); font-size: 13px; line-height: 2.2; letter-spacing: .12em; }
+.primary-button, .secondary-button { display: inline-flex; align-items: center; justify-content: center; gap: 28px; min-height: 54px; padding: 0 27px; border: 1px solid var(--ink); border-radius: 2px; cursor: pointer; letter-spacing: .16em; font-size: 13px; transition: background .2s, color .2s, transform .2s; }
+.primary-button { min-width: 210px; color: var(--paper); background: var(--ink); box-shadow: 0 5px 14px rgba(41,40,32,.12); }
+.primary-button:hover { color: var(--ink); background: transparent; }
+.primary-button:active, .secondary-button:active, .poem-card:active { transform: translateY(1px); }
+.button-arrow { font-family: Arial, sans-serif; font-size: 16px; font-weight: 300; }
+.screen-note { margin: auto 0 0; padding-top: 28px; color: var(--muted); font-size: 10px; letter-spacing: .16em; }
+.site-footer { gap: 7px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 9px; }
+.footer-dot { color: #b5a995; }
+.section-heading { width: 100%; margin: 0 0 30px; text-align: center; }
+.section-heading .eyebrow { margin-bottom: 13px; }
+.section-heading h2 { margin: 0 0 12px; font-size: clamp(21px, 5vw, 27px); font-weight: 500; letter-spacing: .12em; }
+.section-heading > p:last-child { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+.poem-options { display: grid; width: 100%; gap: 14px; }
+.poem-card { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 300px; padding: 22px 18px; border: 1px solid var(--line); border-radius: 2px; background: rgba(248,245,237,.68); box-shadow: 0 4px 16px rgba(53,45,31,.025); cursor: pointer; transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; }
+.poem-card:hover { border-color: var(--ink-soft); background: var(--white-paper); box-shadow: var(--shadow); }
+.poem-card::before { position: absolute; top: 12px; left: 14px; color: #a99e8c; content: attr(data-number); font-family: Arial, sans-serif; font-size: 9px; letter-spacing: .15em; }
+.poem-lines { display: flex; flex-direction: column; align-items: center; writing-mode: vertical-rl; text-orientation: upright; gap: 5px; font-size: clamp(20px, 5.2vw, 27px); font-weight: 500; line-height: 1.65; letter-spacing: .16em; }
+/* 縦書きの三句：右の五文字と中央の七文字は上揃え、左の五文字は下揃え。 */
+.poem-lines > span:nth-child(1), .poem-lines > span:nth-child(2) { align-self: flex-start; }
+.poem-lines > span:nth-child(3) { align-self: flex-end; }
+.text-button { margin-top: 28px; padding: 10px 15px; border: 0; border-bottom: 1px solid var(--muted); background: transparent; color: var(--ink-soft); cursor: pointer; font-size: 11px; letter-spacing: .13em; }
+.result-heading { margin-bottom: 24px; }
+.result-paper { position: relative; display: flex; align-items: center; justify-content: center; width: min(100%, 390px); min-height: 370px; padding: 48px 24px; border: 1px solid #e1d8c8; background: var(--white-paper); box-shadow: var(--shadow); }
+.result-paper::before { position: absolute; inset: 9px; border: 1px solid rgba(216,206,189,.55); content: ""; pointer-events: none; }
+.paper-seal { position: absolute; top: 22px; right: 24px; display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid #9b5d4e; color: #9b5d4e; font-size: 12px; }
+.result-paper .poem-lines { gap: 10px; font-size: clamp(25px, 6vw, 32px); }
+.result-caption { margin: 25px 0 30px; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-align: center; }
+.confirm-dialog { width: min(calc(100% - 34px), 430px); padding: 0; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); background: var(--paper); box-shadow: 0 24px 80px rgba(25,22,17,.24); }
+.confirm-dialog::backdrop { background: rgba(35,32,26,.48); backdrop-filter: blur(2px); }
+.dialog-inner { padding: 34px 25px 25px; text-align: center; }
+.dialog-inner .eyebrow { margin-bottom: 12px; }
+.dialog-inner h2 { margin: 0 0 24px; font-size: 20px; font-weight: 500; letter-spacing: .12em; }
+.dialog-poem { min-height: 190px; justify-content: center; padding: 18px 0 26px; font-size: 21px; }
+.dialog-actions { display: flex; justify-content: center; gap: 10px; }
+.secondary-button { min-width: 118px; min-height: 48px; padding: 0 14px; border-color: var(--line); background: transparent; font-size: 11px; letter-spacing: .08em; }
+.secondary-button:hover { background: var(--paper-deep); }
+.compact-button { min-width: 128px; min-height: 48px; padding: 0 15px; font-size: 11px; letter-spacing: .08em; }
+@keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 620px) {
+  .app-shell { padding-right: 42px; padding-left: 42px; }
+  .poem-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .poem-card { min-height: 250px; }
+  .poem-card .poem-lines { font-size: 22px; }
+}
+@media (max-width: 380px) {
+  .app-shell { padding-right: 18px; padding-left: 18px; }
+  .dialog-inner { padding-right: 17px; padding-left: 17px; }
+  .dialog-actions { gap: 7px; }
+  .secondary-button, .compact-button { min-width: 0; flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

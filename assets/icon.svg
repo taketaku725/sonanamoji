@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="72" fill="#f3eee3"/>
+  <rect x="24" y="24" width="464" height="464" rx="54" fill="none" stroke="#d8cebd" stroke-width="3"/>
+  <text x="256" y="225" text-anchor="middle" font-family="serif" font-size="116" fill="#292820">五七五</text>
+  <path d="M145 286h222" stroke="#9b907e" stroke-width="3"/>
+  <text x="256" y="365" text-anchor="middle" font-family="serif" font-size="54" letter-spacing="8" fill="#625d52">まにまに</text>
+</svg>
